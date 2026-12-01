@@ -1,155 +1,158 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>CLUB-X — The Legend Continues in 2027</title>
+
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      font-family: Arial, sans-serif;
-      color: white;
-      text-align: center;
-      position: relative;
-      overflow-x: hidden;
+    * {
+      box-sizing: border-box;
     }
 
-    /* Achtergrondafbeelding met 75% opacity */
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #fff;
+      text-align: center;
+      background: #07111b;
+      overflow-x: hidden;
+      position: relative;
+      isolation: isolate;
+    }
+
+    /* Achtergrond */
     body::before {
       content: "";
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: url('BG_frame.jpg') no-repeat center center fixed;
-      background-size: cover;
-      opacity: 0.75;
+      inset: 0;
+      background: url("BG_frame.jpg")
+        center center / cover no-repeat;
+      opacity: 0.5;
       z-index: -1;
+      pointer-events: none;
     }
 
-    .logo {
-      max-width: 360px;
-      margin: 40px auto 30px;
+    /* Banner */
+    .clubx-banner {
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: clamp(35px, 5vw, 70px) 16px 0;
+    }
+
+    .clubx-banner img {
       display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
     }
 
-    .title-box {
-      background: rgba(0, 80, 40, 0.9);
-      border-radius: 12px;
-      padding: 20px;
-      margin: 20px auto 40px;
-      max-width: 800px;
-      text-align: center;
-      box-shadow: 0 0 15px rgba(0,0,0,0.4);
-    }
-    .title-box h1 {
-      margin: 0;
-      font-size: 2.5em;
-      color: white;
-    }
-
-    h1 {
-      font-size: 2.5em;
-      margin-bottom: 30px;
-      color: white;
-    }
-
-    .event {
-      background: rgba(0, 80, 40, 0.9);
-      border-radius: 12px;
-      padding: 20px;
-      margin: 20px auto;
-      max-width: 800px;
-      text-align: left;
-      box-shadow: 0 0 15px rgba(0,0,0,0.4);
-    }
-
-    .event h2 {
-      font-size: 1.4em;
-      margin: 0 0 8px;
-      color: white;
-    }
-
-    .event p {
-      margin: 0;
-      font-size: 0.95em;
-      color: #e0e0e0;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 25px;
-      padding: 10px 20px;
-      background: #00c853;
-      color: white;
-      text-decoration: none;
-      border-radius: 15px;
-      font-weight: bold;
-    }
-
-    .footer {
-      margin-top: 20px;
-      margin-below: 20px;
-      font-weight: bold;
-      color: black;
-    }
-
-    .social-buttons {
-      margin-top: 20px;
+    /* Actieknoppen */
+    .clubx-actions {
       display: flex;
-      justify-content: center;
-      gap: 15px;
       flex-wrap: wrap;
-    }
-
-    .social-buttons a {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      border-radius: 5px;
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-      background: #222;
-      padding: 4px 8px;
-    }
-
-    .social-buttons a.shop {
-      background: #1a73e8;
-      height: 28px;
-      width: 110px;
       justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 35px 16px 40px;
     }
 
-    .social-buttons img {
-      height: 24px;
-      width: 24px;
+    .clubx-actions a {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border: 2px solid #73ef2d;
+      border-radius: 5px;
+      color: #73ef2d;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      transition: filter 0.2s ease;
     }
-  </style>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CLUB-X — The Legend Continues in 2027</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #07111b; font-family: Arial, sans-serif; color: white; }
-    .clubx-banner { max-width: 1360; margin: 0 auto; background: #07111b; }
-    .clubx-banner img { display: block; width: 100%; height: auto; }
-    .clubx-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 22px clamp(16px, 3vw, 40px) 28px; }
-    .clubx-actions a { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 14px 24px; border: 1px solid #aebdc9; border-radius: 4px; color: #fff; text-decoration: none; font-size: 16px; font-weight: 700; text-align: center; }
-    .clubx-actions .clubx-tickets { background: #73ef2d; border-color: #73ef2d; color: #07111b; }
-    .clubx-actions a:hover { filter: brightness(1.15); }
-    .clubx-actions a:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
-    @media (max-width: 560px) { .clubx-actions { flex-direction: column; } .clubx-actions a { width: 100%; } }
+
+    .clubx-actions .clubx-tickets {
+      background: #73ef2d;
+      border-color: #73ef2d;
+      color: #07111b;
+    }
+
+    .clubx-actions a:hover {
+      filter: brightness(1.15);
+    }
+
+    .clubx-actions a:focus-visible {
+      outline: 8px solid #fff;
+      outline-offset: 8px;
+    }
+
+    /* Mobiele weergave */
+    @media (max-width: 560px) {
+      .clubx-banner {
+        padding: 25px 12px 0;
+      }
+
+      .clubx-actions {
+        flex-direction: column;
+        padding-top: 25px;
+      }
+
+      .clubx-actions a {
+        width: 100%;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <section class="clubx-banner" aria-label="CLUB-X evenementen 2027">
-    <img src="club-x-banner-2027.png" width="1640" height="720" alt="CLUB-X On Tour. The Legend Continues in 2027. Eindhoven XXL, zaterdag 23 januari 2027, Effenaar Eindhoven. Daarna: On Tour Antwerpen, Outdoor Breda, On Tour Breda en On Tour Rotterdam. Meer evenementen en details volgen.">
-    <nav class="clubx-actions" aria-label="Tickets, shop en banner downloaden">
-      <a class="clubx-tickets" href="https://sales.ticketing.cm.com/ClubXOnTourXXL23-01-2027" target="_blank" rel="noopener">Bestel hier tickets</a>
-      <a href="https://shop-x.org" target="_blank" rel="noopener">Shop-X</a>
-      <a href="club-x-banner-2027.png" download="Club-X-banner-2027.png">Download banner</a>
-    </nav>
-  </section>
+
+  <main>
+    <section class="clubx-banner" aria-label="CLUB-X evenementen 2027">
+
+      <img
+        src="club-x-banner-2027.png"
+        width="1640"
+        height="720"
+        alt="CLUB-X On Tour. The Legend Continues in 2027. Eindhoven XXL, zaterdag 23 januari 2027, Effenaar Eindhoven."
+      >
+
+      <nav class="clubx-actions" aria-label="Tickets, shop en banner downloaden">
+
+        <a
+          class="clubx-tickets"
+          href="https://sales.ticketing.cm.com/ClubXOnTourXXL23-01-2027"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Bestel hier tickets
+        </a>
+
+        <a
+          href="https://shop-x.org"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Shop-X
+        </a>
+
+        <a
+          href="club-x-banner-2027.png"
+          download="Club-X-banner-2027.png"
+        >
+          Download banner
+        </a>
+
+      </nav>
+    </section>
+  </main>
+
 </body>
 </html>
